@@ -57,9 +57,7 @@ $$$$"""$$$$$$$$$$uuu   uu$$$$$$$$$"""$$$"
     <link rel="icon" type="image/png" href="favicon-64.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <meta name="apple-mobile-web-app-title" content="HamiltonHacks">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=JetBrains+Mono:wght@400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400&display=swap">
+    <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -91,7 +89,7 @@ $$$$"""$$$$$$$$$$uuu   uu$$$$$$$$$"""$$$"
                 </div>
                 <h1 class="blog-post-title">Using Ethereum Blockchain to Authenticate IoT Node Transaction: What I Found Out</h1>
                 <p class="blog-post-subheading">
-                    Themes: Blockchain | IoT Nodes | Network Transactions | Sissyphus' boulder
+                    Themes: Blockchain | IoT Nodes | Network Transactions | Sisyphus' boulder
                 </p>
 
                 <div class="blog-post-meta" aria-label="Article metadata">
@@ -136,7 +134,7 @@ $$$$"""$$$$$$$$$$uuu   uu$$$$$$$$$"""$$$"
                 </div>
 
                 <h2>The Proposed Solution</h2>
-                <h4>Jarvis, initiaze buzzword maximisation sequence.</h4>
+                <h4>Jarvis, initiate buzzword maximisation sequence.</h4>
                 <p>
                     My proposal: use the Ethereum blockchain and a smart contract to handle node authentication. The mechanism works like this:
                 </p>
@@ -150,7 +148,7 @@ $$$$"""$$$$$$$$$$uuu   uu$$$$$$$$$"""$$$"
                     </li>
                 </ul>
                 <p>
-                    The smart contract (`smartContractDan`) was written in Solidity and deployed on the Goerli Ethereum test network via Remix IDE. 
+                    The smart contract (<code>smartContractDan</code>) was written in Solidity and deployed on the Goerli Ethereum test network via Remix IDE. 
                     A MetaMask wallet was configured to cover transaction costs and sign interactions with the blockchain.
                 </p>
                 <h4>That's pretty neat huh, if it works.</h4>
@@ -158,7 +156,7 @@ $$$$"""$$$$$$$$$$uuu   uu$$$$$$$$$"""$$$"
                 <h2>Tech Stack</h2>
                 <h3>What's in use here?</h3>
                 <ul>
-                    <li>Contiki OS / Cooja simulator - used to simulate the IoT network with Sky mote nodes running `hello-world.c` firmware. Very simple.
+                    <li>Contiki OS / Cooja simulator - used to simulate the IoT network with Sky mote nodes running <code>hello-world.c</code> firmware. Very simple.
                     </li>
                     <li>Ubuntu 22.10 - required because older versions of Ubuntu (bundled with Contiki 3.0) don't support Web3</li>
                     <li>Solidity / Remix IDE - for writing and deploying the smart contract</li>
@@ -177,10 +175,10 @@ $$$$"""$$$$$$$$$$uuu   uu$$$$$$$$$"""$$$"
 
                 <p>
                     I'll be direct: <i>the full implementation didn't work.</i> The smart contract was written, compiled, and successfully deployed on the Goerli test network. 
-                    MetaMask was configured. The `hello-world.c` firmware was modified to include MQTT functionality. The JavaScript file was written to interface with the smart 
+                    MetaMask was configured. The <code>hello-world.c</code> firmware was modified to include MQTT functionality. The JavaScript file was written to interface with the smart 
                     contract. All the individual components were built. <br><br>
                     The problem was the Cooja simulator itself. After multiple attempts to get the full pipeline running - including reinstalling Ubuntu and Contiki from scratch 
-                    several times - a fatal build directory error in Cooja (`fatal: Not a valid object name HEAD`) prevented simulations from running. The JavaScript integration 
+                    several times - a fatal build directory error in Cooja (<code>fatal: Not a valid object name HEAD</code>) prevented simulations from running. The JavaScript integration 
                     also remained incomplete; the link between the C firmware and the JavaScript file via MQTT was written but couldn't be evidenced as functional. This meant I 
                     couldn't generate the comparison data I intended to: power consumption before versus after blockchain authentication, packet delivery ratios, and latency figures.
                 </p>
@@ -189,7 +187,7 @@ $$$$"""$$$$$$$$$$uuu   uu$$$$$$$$$"""$$$"
                 <h2>Okay, still, what does the baseline show and what does related research say?</h2>
                 <h4>Baseline</h4>
                 <p> 
-                    Before the blockchain integration was attempted, the basic Cooja simulation ran successfully. Three Sky mote nodes ran the `hello-world.c` firmware for 15 minutes. 
+                    Before the blockchain integration was attempted, the basic Cooja simulation ran successfully. Three Sky mote nodes ran the <code>hello-world.c</code> firmware for 15 minutes. 
                     The average power consumption across the network was 1.432 milliwatts (mW). This baseline is useful context: it's the starting point against which any increase from 
                     blockchain authentication would be measured. It was expected - and is supported by related literature - that adding blockchain authentication would significantly 
                     increase power consumption. This is the core problem with applying blockchain to IoT. The computational overhead of interacting with a blockchain per-communication
@@ -206,7 +204,7 @@ $$$$"""$$$$$$$$$$uuu   uu$$$$$$$$$"""$$$"
                     <li>It is likely not feasible in current IoT deployments because of resource-constrained, low-powered devices.</li>
                     <li>IoT devices would need significantly more computing power and battery capacity before this becomes practical at scale.</li>
                 </ul>
-                <p>Yeah, that's fair enough, that's the expected result. The concept is sound but the hardware isn't there yet. Any maybe it won't be. It is a juxtaposition to be 
+                <p>Yeah, that's fair enough, that's the expected result. The concept is sound but the hardware isn't there yet. And maybe it won't be. It is a juxtaposition to be 
                     abusing IoT devices like this and expecting them to run highly resource consumptive process when they are simply not designed to by their nature. I'm okay with that.
                 </p>
 
@@ -226,7 +224,7 @@ $$$$"""$$$$$$$$$$uuu   uu$$$$$$$$$"""$$$"
                     Also this sets a baseline power consumption reading for comparison in future work
                 </p>
 
-                <h2>Strengths & Weaknesses of the project</h2>
+                <h2>Strengths &amp; Weaknesses of the project</h2>
                 <h4>Strengths</h4>
 
                 <ul>

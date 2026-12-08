@@ -26,7 +26,7 @@
             image: "velocihacktor.webp",
             tag: "Insider Threats",
             title: "Jurassic Park was an inside job.",
-            summary: "In the classic 1994 movie Jurassic Park, deliberate power sabotage causes the physical security system to fail and chaos to follow.",
+            summary: "In the classic 1993 movie Jurassic Park, deliberate power sabotage causes the physical security system to fail and chaos to follow.",
         },
         {
             url: "/IoTBlockchain",
@@ -70,50 +70,9 @@
             title: "He’s got his bed in the clouds",
             summary: "We rely on internet connected services for so much but what happens when that goes wrong? Some are losing sleep over it",
         },
-        {
-            url: "/",
-            image: "image.png",
-            tag: "Lorem Ipsum Dolor Sit Amet",
-            title: "Lorem Ipsum Dolor Sit Amet",
-            summary: "Lorem Ipsum Dolor Sit Amet",
-            carousel: false,
-        },
-        {
-            url: "/",
-            image: "image.png",
-            tag: "Lorem Ipsum Dolor Sit Amet",
-            title: "Lorem Ipsum Dolor Sit Amet",
-            summary: "Lorem Ipsum Dolor Sit Amet",
-            carousel: false,
-        },
-        {
-            url: "/",
-            image: "image.png",
-            tag: "Lorem Ipsum Dolor Sit Amet",
-            title: "Lorem Ipsum Dolor Sit Amet",
-            summary: "Lorem Ipsum Dolor Sit Amet",
-            carousel: false,
-        },
-        {
-            url: "/",
-            image: "image.png",
-            tag: "Lorem Ipsum Dolor Sit Amet",
-            title: "Lorem Ipsum Dolor Sit Amet",
-            summary: "Lorem Ipsum Dolor Sit Amet",
-            carousel: false,
-        },
-        {
-            url: "/",
-            image: "image.png",
-            tag: "Lorem Ipsum Dolor Sit Amet",
-            title: "Lorem Ipsum Dolor Sit Amet",
-            summary: "Lorem Ipsum Dolor Sit Amet",
-            carousel: false,
-        },
     ];
 
     const CONFIG = Object.freeze({
-        dailyRefreshMs: 24 * 60 * 60 * 1000,
         themeStorageKey: "theme",
         themes: Object.freeze({
             dark: Object.freeze({
@@ -192,9 +151,6 @@
         const nodes = document.querySelectorAll("[data-today-date]");
         if (!nodes.length) return;
 
-        let dailyIntervalId = null;
-        let midnightTimeoutId = null;
-
         function formatToday(date = new Date()) {
             return `${date.getDate()}-${date.getMonth() + 1}-${date.getFullYear()}`;
         }
@@ -206,23 +162,16 @@
             });
         }
 
+        // Re-render just after each local midnight. Rescheduling every night
+        // (rather than a fixed 24h interval) stays correct across clock changes.
         function scheduleNextUpdate() {
             const now = new Date();
             const nextMidnight = new Date(now);
-            nextMidnight.setHours(24, 0, 0, 0);
+            nextMidnight.setHours(24, 0, 1, 0);
 
-            if (midnightTimeoutId !== null) {
-                window.clearTimeout(midnightTimeoutId);
-            }
-
-            midnightTimeoutId = window.setTimeout(() => {
+            window.setTimeout(() => {
                 renderToday();
-
-                if (dailyIntervalId !== null) {
-                    window.clearInterval(dailyIntervalId);
-                }
-
-                dailyIntervalId = window.setInterval(renderToday, CONFIG.dailyRefreshMs);
+                scheduleNextUpdate();
             }, nextMidnight.getTime() - now.getTime());
         }
 
@@ -413,7 +362,12 @@
     function initBackButtons() {
         document.querySelectorAll("[data-history-back]").forEach((button) => {
             button.addEventListener("click", () => {
-                const cameFromThisSite = document.referrer.startsWith(window.location.origin);
+                let cameFromThisSite = false;
+                try {
+                    cameFromThisSite = new URL(document.referrer).origin === window.location.origin;
+                } catch {
+                    // No referrer, or not a valid URL.
+                }
 
                 if (cameFromThisSite && window.history.length > 1) {
                     window.history.back();
